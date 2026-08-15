@@ -10,23 +10,24 @@ html {
 }
 
 :root {
-    --document-background: hsl(148, 38%, 91%);
-    --form-background: hsl(0, 0%, 100%);
-    --default: hsl(186, 15%, 59%);
-    --primary: hsl(169, 82%, 27%);
-    --secondary: hsl(187, 24%, 22%);
+    --white: hsl(0, 0%, 100%);
+    --green-200: hsl(148, 38%, 91%);
+    --green-600: hsl(169, 82%, 27%);
+    --grey-500: hsl(186, 15%, 59%);
+    --grey-900: hsl(187, 24%, 22%);
     --error: hsl(0, 66%, 54%);
+    --attribution-font-color: hsl(228, 45%, 44%);
 }
 
 body {
-    background-color: var(--document-background);
+    background-color: var(--green-200);
     display: flex;
     flex-direction: column;
 }
 
 header {
-    color: var(--document-background);
-    background-color: var(--secondary);
+    color: var(--green-200);
+    background-color: var(--grey-900);
     width: fit-content;
     margin-inline: auto;
     padding: 2rem;
@@ -40,7 +41,7 @@ header {
     div {
         display: flex;
         gap: 0.5rem;
-        color: var(--form-background);
+        color: var(--white);
     }
 }
 
@@ -50,7 +51,6 @@ main {
     align-items: end;
 
     h1 {
-        /* padding: 2rem; */
         padding-bottom: 0;
     }
 }
@@ -62,13 +62,12 @@ form {
     padding: 3rem;
     border-radius: 1.25rem;
     font-size: medium;
-    background-color: var(--form-background);
+    background-color: var(--white);
 
     div {
         padding-top: 1rem;
         width: 100%;
         display: grid;
-        /* grid-template-rows: repeat(7, 1fr); */
         grid-template-columns: repeat(auto-fit, 1fr);
         gap: 0.5rem;
     }
@@ -87,7 +86,7 @@ form {
 
     input,
     textarea {
-        border: 0.0625rem solid var(--default);
+        border: 0.0625rem solid var(--grey-500);
         border-radius: 0.25rem;
         padding: 1rem 1.5rem;
         cursor: pointer;
@@ -105,13 +104,13 @@ form {
     input:focus,
     textarea:focus {
         outline: none;
-        border-color: var(--primary);
+        border-color: var(--green-600);
     }
 }
 
 .form_field>label::after {
     content: "  *";
-    color: var(--primary);
+    color: var(--green-600);
 }
 
 .half_width_field {
@@ -139,9 +138,8 @@ small {
         padding-inline: 0;
 
         div {
-            /* width: 50%; */
             grid-column: span 1;
-            border: 0.0625rem solid var(--default);
+            border: 0.0625rem solid var(--grey-500);
             border-radius: 0.25rem;
             padding: 1rem 1.5rem;
         }
@@ -149,21 +147,21 @@ small {
 }
 
 .radio_button_section_background {
-    background-color: var(--document-background);
+    background-color: var(--green-200);
 }
 
 
 input[type="checkbox"] {
-    accent-color: var(--primary);
+    accent-color: var(--green-600);
     min-height: 1rem;
 }
 
 input[type="radio"] {
-    accent-color: var(--primary);
+    accent-color: var(--green-600);
 }
 
 .radio_button_selected {
-    background-color: var(--document-background);
+    background-color: var(--green-200);
 }
 
 #consent {
@@ -186,8 +184,8 @@ input[type="radio"] {
 }
 
 .submit {
-    background-color: var(--primary);
-    color: aliceblue;
+    background-color: var(--green-600);
+    color: var(--white);
     border: 0;
     border-radius: 0.5rem;
     font-size: large;
@@ -235,5 +233,5 @@ input[type="radio"] {
 }
 
 .attribution a {
-    color: hsl(228, 45%, 44%);
+    color: var(--attribution-font-color);
 }
