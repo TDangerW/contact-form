@@ -16,34 +16,64 @@
 </head>
 
 <body>
+  <header>
+    <div>
+      <img src="./assets/images/icon-success-check.svg" alt="Sent Icon">
+      <p>Message Sent!</p>
+    </div>
+    Thanks for completing the form. We'll be in touch soon!
+  </header>
+  <main>
+    <form method="post" id="form">
+      <h1 class="form_heading">Contact Us</h1>
+      <div>
+        <div class="form_field half_width_field">
+          <label for="first_name">First Name</label>
+          <input type="text" name="First Name" id="first_name" autocomplete="given-name">
+          <small>This field is required</small>
+        </div>
 
-  Contact Us
+        <div class="form_field half_width_field">
+          <label for="second_name">Last Name</label>
+          <input type="text" name="Second Name" id="second_name" autocomplete="family-name">
+          <small>This field is required</small>
+        </div>
+        <div class="form_field">
+          <label for="email">Email Address</label>
+          <input type="email" name="Email" id="email" autocomplete="email">
+          <small id="valid">Please enter a valid email address</small>
+        </div>
+        <div class="form_field" id="query_type">
+          <text>Query Type</text>
+          <div>
+            <div id="radio_button_section_ge">
+              <input type="radio" name="query_type" id="query_type_ge" value="GE">
+              <label for="query_type_ge">General Enquiry</label>
+            </div>
+            <div id="radio_button_section_sr">
+              <input type="radio" name="query_type" id="query_type_sr" value="SR">
+              <label for="query_type_sr">Support Request</label>
+            </div>
+          </div>
+          <small id="query_type_error">Please select a query type</small>
+        </div>
+        <div class="form_field" spellcheck="true">
+          <label for="message">Message</label>
+          <textarea name="Message" id="message"></textarea>
+          <small>This field is required</small>
+        </div>
+        <div class="form_field" id="consent">
+          <input type="checkbox" id="consent_chckbx">
+          <label for="consent_chckbx">I consent to being contacted by the team</label>
+          <small id="consent_error">To submit this form, please consent to being contacted</small>
+        </div>
+      </div>
 
-  First Name
-  This field is required
+      <input class="form_field submit" type="submit" value="Submit">
 
-  Last Name
-  This field is required
+    </form>
 
-  Email Address
-  Please enter a valid email address
-  This field is required
-
-  Query Type
-  General Enquiry
-  Support Request
-  Please select a query type
-
-  Message
-  This field is required
-
-  I consent to being contacted by the team
-  To submit this form, please consent to being contacted
-
-  Submit
-
-  Message Sent!
-  Thanks for completing the form. We'll be in touch soon!
+  </main>
 
   <footer class="attribution">
     Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
