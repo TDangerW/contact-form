@@ -221,10 +221,6 @@ input[type="radio"] {
             }
         }
     }
-
-    .submit {
-        width: fit-content;
-    }
 }
 
 .attribution {
