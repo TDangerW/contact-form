@@ -1,0 +1,273 @@
+@font-face {
+    font-family: "Karla";
+    src: url('./assets/fonts/static/Karla-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Karla";
+    src: url('./assets/fonts/static/Karla-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Karla";
+    src: url('./assets/fonts/Karla-Italic-VariableFont_wght.ttf') format('truetype');
+    font-weight: normal;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "Karla";
+    src: url('./assets/fonts/Karla-VariableFont_wght.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Karla";
+    src: url('./assets/fonts/Karla-VariableFont_wght.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+html {
+    box-sizing: border-box;
+    font-family: 'Karla', 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+    margin: 0;
+}
+
+:root {
+    --white: hsl(0, 0%, 100%);
+    --green-200: hsl(148, 38%, 91%);
+    --green-600: hsl(169, 82%, 27%);
+    --grey-500: hsl(186, 15%, 59%);
+    --grey-900: hsl(187, 24%, 22%);
+    --error: hsl(0, 66%, 54%);
+    --attribution-font-color: hsl(228, 45%, 44%);
+}
+
+body {
+    background-color: var(--green-200);
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    color: var(--green-200);
+    background-color: var(--grey-900);
+    width: fit-content;
+    margin-inline: auto;
+    padding: 2rem;
+    margin-top: 1.5rem;
+    border-radius: 0.625rem;
+    display: flex;
+    flex-direction: column;
+    row-gap: 1rem;
+    visibility: hidden;
+
+    div {
+        display: flex;
+        gap: 0.5rem;
+        color: var(--white);
+    }
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+
+    h1 {
+        padding-bottom: 0;
+    }
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem;
+    border-radius: 1.25rem;
+    font-size: medium;
+    background-color: var(--white);
+
+    div {
+        padding-top: 1rem;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, 1fr);
+        gap: 0.5rem;
+    }
+
+}
+
+.form_heading {
+    font-size: x-large;
+    font-weight: bolder;
+}
+
+
+.form_field {
+    display: grid;
+    grid-column: span 2;
+
+    input,
+    textarea {
+        border: 0.0625rem solid var(--grey-500);
+        border-radius: 0.25rem;
+        padding: 1rem 1.5rem;
+        cursor: pointer;
+        grid-column: span 2;
+        font-family: 'Karla', 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        font-weight: 400;
+        resize: none;
+    }
+
+    small {
+        grid-row: 3 / 4;
+    }
+
+    label {
+        font-weight: 400;
+        cursor: pointer;
+    }
+
+    input:focus,
+    textarea:focus {
+        outline: none;
+        border-color: var(--green-600);
+    }
+}
+
+.form_field>label::after {
+    content: "  *";
+    color: var(--green-600);
+}
+
+.half_width_field {
+    grid-column: span 1 !important;
+}
+
+.half_width_field:first-child {
+    padding-right: 0;
+}
+
+.half_width_field:nth-child(2) {
+    padding-left: 0;
+}
+
+small {
+    color: var(--error);
+    visibility: hidden;
+}
+
+#query_type {
+    div {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        padding-inline: 0;
+
+        div {
+            grid-column: span 1;
+            border: 0.0625rem solid var(--grey-500);
+            border-radius: 0.25rem;
+            padding: 1rem 1.5rem;
+        }
+    }
+}
+
+.radio_button_section_background {
+    background-color: var(--green-200);
+}
+
+
+input[type="checkbox"] {
+    accent-color: var(--green-600);
+    min-height: 1rem;
+}
+
+input[type="radio"] {
+    accent-color: var(--green-600);
+}
+
+.radio_button_selected {
+    background-color: var(--green-200);
+}
+
+#consent {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+
+    input {
+        margin-right: 2rem;
+    }
+
+    label {
+        width: calc(100% - 5rem);
+    }
+
+    small {
+        width: 100%;
+    }
+}
+
+.submit {
+    background-color: var(--green-600);
+    color: var(--white);
+    border: 0;
+    border-radius: 0.5rem;
+    font-size: large;
+    cursor: pointer;
+    width: 100%;
+    min-height: 3em;
+}
+
+.error {
+
+    input,
+    textarea {
+        border-color: var(--error);
+    }
+
+    small {
+        visibility: visible;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .form_field {
+        grid-column: span 1 / auto;
+    }
+
+    #query_type {
+        div {
+            flex-direction: column;
+
+            div {
+                flex-direction: row;
+                width: 100%;
+            }
+        }
+    }
+}
+
+.attribution {
+    font-size: 0.6875rem;
+    text-align: center;
+}
+
+.attribution a {
+    color: var(--attribution-font-color);
+}
